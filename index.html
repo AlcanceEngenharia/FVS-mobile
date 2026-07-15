@@ -31,7 +31,6 @@
   --c5:#38BDF8; --c5b:rgba(56,189,248,0.13);
   --c6:#F472B6; --c6b:rgba(244,114,182,0.13);
   --c7:#FB923C; --c7b:rgba(251,146,60,0.13);
-  --c8:#2DD4BF; --c8b:rgba(45,212,191,0.13);
   --fn: 'Inter', system-ui, sans-serif;
   --fm: 'JetBrains Mono', monospace;
   --nav-h: 60px;
@@ -814,7 +813,7 @@ body {
   <div class="topbar-chips">
     <span class="chip chip-ok" id="chip-ok">✓ 0</span>
     <span class="chip chip-nc" id="chip-nc">✗ 0</span>
-    <span class="chip chip-pe" id="chip-pe">◎ 81</span>
+    <span class="chip chip-pe" id="chip-pe">◎ 69</span>
   </div>
 </div>
 
@@ -825,12 +824,12 @@ body {
   <div class="page active" id="page-dashboard">
     <div class="dash-hero">
       <div class="dash-title">Painel de Vistoria</div>
-      <div class="dash-sub">8 fichas · 81 itens · Fase de acabamentos</div>
+      <div class="dash-sub">7 fichas · 69 itens · Fase de acabamentos</div>
     </div>
     <div class="stats-row">
       <div class="stat-cell"><div class="stat-val" style="color:var(--ok)" id="ds-conf">0</div><div class="stat-lbl">Conf.</div></div>
       <div class="stat-cell"><div class="stat-val" style="color:var(--nc)" id="ds-nc">0</div><div class="stat-lbl">N.Conf.</div></div>
-      <div class="stat-cell"><div class="stat-val" style="color:var(--pe)" id="ds-pend">81</div><div class="stat-lbl">Pend.</div></div>
+      <div class="stat-cell"><div class="stat-val" style="color:var(--pe)" id="ds-pend">69</div><div class="stat-lbl">Pend.</div></div>
     </div>
     <div class="fvs-list" id="fvs-card-list"></div>
   </div>
@@ -854,7 +853,7 @@ body {
           </div>
           <div class="pdf-btn-info">
             <div class="pdf-btn-name">Relatório Completo</div>
-            <div class="pdf-btn-sub">Capa + 8 fichas em um PDF</div>
+            <div class="pdf-btn-sub">Capa + 7 fichas em um PDF</div>
           </div>
         </button>
       </div>
@@ -1117,42 +1116,6 @@ const FVS_DATA = [
       ]},
     ]
   },
-  {
-    id:'eletrica_infra', num:'FVS-08', color:'var(--c8)', colorbg:'var(--c8b)',
-    title:'Instalações Elétricas — Infra',
-    sub:'Condutores, fiação e infraestrutura antes do acabamento',
-    norma:'NBR 5410',
-    fields:[
-      {l:'Obra', p:'Residencial Manaii', t:'text'},
-      {l:'Bloco / Pavimento', p:'ex: Bloco C / 1º Pav.', t:'text'},
-      {l:'Unidade / Circuito', p:'ex: Apto 101 / Circ. 3', t:'text'},
-      {l:'Data', p:'', t:'date'},
-      {l:'Eletricista Responsável', p:'Nome', t:'text'},
-      {l:'Projeto Elétrico Rev.', p:'ex: Rev. 02', t:'text'},
-    ],
-    groups:[
-      {g:'Condutores e Fiação', items:[
-        {t:'Bitola dos cabos compatível com o projeto elétrico', r:'NBR 5410 / Projeto'},
-        {t:'Todos os pontos possuem Fase, Neutro (azul) e Terra (verde) no caso de 110V; Fase, Fase e Terra no caso de 220V', r:'NBR 5410'},
-        {t:'Emendas de cabos estão isoladas adequadamente com fita isolante', r:'NBR 5410'},
-        {t:'Caixas de passagem desobstruídas, sem umidade interna e sem argamassa', r:'NBR 5410'},
-      ]},
-      {g:'Altura dos Pontos', items:[
-        {t:'Altura das tomadas baixas conforme projeto', r:'Projeto elétrico'},
-        {t:'Altura das tomadas médias conforme projeto', r:'Projeto elétrico'},
-        {t:'Altura das tomadas altas conforme projeto', r:'Projeto elétrico'},
-        {t:'Altura dos interruptores conforme projeto', r:'Projeto elétrico'},
-      ]},
-      {g:'Quantidade e Posicionamento de Pontos', items:[
-        {t:'Mesma quantidade de pontos de acordo com o projeto', r:'Projeto elétrico'},
-        {t:'Posição dos pontos de acordo com o projeto', r:'Projeto elétrico'},
-      ]},
-      {g:'Alinhamento e Testes', items:[
-        {t:'Alinhamento e prumo: caixas embutidas niveladas e rentes ao reboco/acabamento, sem estarem afundadas', r:'Inspeção visual'},
-        {t:'Teste funcional: lâmpadas acendendo corretamente nos interruptores e tomadas testadas com lâmpada teste', r:'Inspeção funcional'},
-      ]},
-    ]
-  },
 ];
 
 const state = {};
@@ -1163,8 +1126,7 @@ let drawerOpen = false;
 
 const FVS_COLORS = {
   massa:'var(--c1)',ceramico:'var(--c2)',imper:'var(--c3)',
-  eletrica:'var(--c4)',hidraulica:'var(--c5)',gesso:'var(--c6)',forro_gesso:'var(--c7)',
-  eletrica_infra:'var(--c8)'
+  eletrica:'var(--c4)',hidraulica:'var(--c5)',gesso:'var(--c6)',forro_gesso:'var(--c7)'
 };
 
 const PAGE_LABELS = {
@@ -1172,7 +1134,7 @@ const PAGE_LABELS = {
   massa:'FVS-05 · Massa Corrida', ceramico:'FVS-04 · Cerâmico',
   imper:'FVS-02 · Impermeabilização', eletrica:'FVS-07 · Elétrica',
   hidraulica:'FVS-01 · Hidráulica', gesso:'FVS-06 · Gesso',
-  forro_gesso:'FVS-03 · Entrada Forro', eletrica_infra:'FVS-08 · Elétrica Infra'
+  forro_gesso:'FVS-03 · Entrada Forro'
 };
 
 function countItems(fvs) {
@@ -1558,7 +1520,7 @@ function buildFvsHTMLForPrint(fvs) {
   const obsVal = obsEl && obsEl.value ? obsEl.value : '';
   const now = new Date();
   const ds = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  const colorHex = {'var(--c1)':'#60A5FA','var(--c2)':'#34D399','var(--c3)':'#A78BFA','var(--c4)':'#FBBF24','var(--c5)':'#38BDF8','var(--c6)':'#F472B6','var(--c7)':'#FB923C','var(--c8)':'#2DD4BF'};
+  const colorHex = {'var(--c1)':'#60A5FA','var(--c2)':'#34D399','var(--c3)':'#A78BFA','var(--c4)':'#FBBF24','var(--c5)':'#38BDF8','var(--c6)':'#F472B6','var(--c7)':'#FB923C'};
   const c = colorHex[fvs.color] || '#888';
   return `<div class="fvs-head"><div class="fvs-num" style="background:${c}">${fvs.num}</div><div><div class="fvs-title">${fvs.title}</div><div class="fvs-sub">${fvs.sub} · ${fvs.norma}</div></div></div>
     <div class="fields-grid">${fieldsHTML}</div>
@@ -1574,7 +1536,7 @@ function buildFvsHTMLForPrint(fvs) {
 function buildCoverHTMLForPrint() {
   const now = new Date();
   const ds = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  const numMap = {hidraulica:'FVS-01',imper:'FVS-02',forro_gesso:'FVS-03',ceramico:'FVS-04',massa:'FVS-05',gesso:'FVS-06',eletrica:'FVS-07',eletrica_infra:'FVS-08'};
+  const numMap = {hidraulica:'FVS-01',imper:'FVS-02',forro_gesso:'FVS-03',ceramico:'FVS-04',massa:'FVS-05',gesso:'FVS-06',eletrica:'FVS-07'};
   let rows = '';
   FVS_DATA.forEach(fvs => {
     const s = getStats(fvs.id);
